@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+</head>
+<body>
+    <div class="modal-header" style="border-bottom:none;">
+        <button type="button" class="close" data-dismiss="modal" onclick="window.location.reload()">&times;</button>
+        <h2 class="modal-title">Initiate New Email Case</h2>
+    </div>
+    <div class="modal-body" style="padding-top:30px;padding-bottom:30px;padding-left:20px;padding-right:20px">
+
+        <table>
+            <tr style="height:70px;">
+                <td>
+                    <h4><label id="lblErrors">From</label></h4>
+
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <select name="ddpEmailFrom" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" id="ddpEmailFrom"></select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>To</label></h4>
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <input id="txtTo" type="email" placeholder="Receiver Email Address" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" onkeyup="autoInsertName()" autocomplete="off" required />
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>Name</label></h4>
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <input id="txtName" type="text" placeholder="Receiver Contact Name" onkeypress="return isScriptChar(event)" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" required />
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>Subject</label></h4>
+                </td>
+                <td>   &nbsp; &nbsp; &nbsp; &nbsp;</td>
+                <td>
+                    <input id="txtSubject" type="text" placeholder="Enter a Subject" onkeypress="return isScriptChar(event)" onkeyup="checkSubjectExists()" autocomplete="off" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" required />
+                    <label id="lblSubjectExists" style="display:none; color:red; font-weight:bold;"></label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label id="lblError" style="display:none;"></label></h4>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+    <div class="modal-footer">
+        <button id="btnGenCase" class="AddBtn" type="submit" onclick="btnGenerateCaseClick()">Generate Case</button>
+
+    </div>
+    <!--<script src="../scripts/jquery.min.js"></script>-->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script>
+
+
+        var url = ""
+
+        url = "../Services/WebService1.asmx/bindddpEmailFrom";
+
+        $.ajax({
+
+            type: "POST",
+            url: url,
+            data: {},
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            async: true,
+            success: function (msg) {
+                var obj = JSON.parse(msg.d)
+
+
+                for (i = 0; i < obj.Emails.length; i++) {
+
+                    $('#ddpEmailFrom').append($('<option/>', {
+                        value: obj.Emails[i].MailboxId,
+                        text: obj.Emails[i].EmailId
+                    }));
+
+                }
+            },
+            error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); console.log(err.Message); }
+
+        });
+
+
+        function btnGenerateCaseClick() {
+
+            if ($("#txtTo")[0].checkValidity() && $("#txtSubject")[0].checkValidity()) {
+                var url = ""
+
+                url = "../Services/WebService1.asmx/btnGenerateCaseClick";
+
+                var e = document.getElementById("ddpEmailFrom");
+
+                var text = e.options[e.selectedIndex].text;
+                var valaue = e.options[e.selectedIndex].value;
+                var obj = {}
+                obj.ddpEmailFromText = text;
+                obj.txtSubjectText = document.getElementById("txtSubject").value;
+                obj.txtToText = document.getElementById("txtTo").value;
+                obj.ddpEmailFromValue = valaue;
+                obj.txtNameText = document.getElementById("txtName").value;
+
+                $.ajax({
+
+                    type: "POST",
+                    url: url,
+                    data: JSON.stringify(obj),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    async: true,
+                    success: function (msg) {
+
+                        if (msg.d == "Sending email to the entered receiver address is not allowed"
+                            || msg.d == "Case with the subject already exists for the same receiver" || msg.d == "Invalid Input") {
+                            alert(msg.d);
+                            document.getElementById("lblError").innerText = msg.d;
+                            document.getElementById("lblError").style.display = "block";
+                        }
+                        else if (msg.d == "Exception occurred") {
+                            location.reload();
+                        }
+                        else {
+                            if (location.href.includes("Supervisor_Panel/")) {
+                                location.href = msg.d;
+                            }
+                            else {
+                                location.href = "../Supervisor_Panel/" + msg.d;
+                            }
+
+                        }
+                    },
+                    error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); alert(err.Message); }
+                });
+            }
+            else {
+                $("#txtTo")[0].reportValidity()
+                $("#txtSubject")[0].reportValidity()
+            }
+
+
+
+        }
+
+
+        function checkSubjectExists() {
+
+            let subject = document.getElementById("txtSubject").value;
+            let emailFromText = $("#ddpEmailFrom option:selected").text();
+            let toEmail = document.getElementById("txtTo").value;
+
+            if (subject.trim() === "" || toEmail.trim() === "") {
+                $("#lblSubjectExists").hide();
+                return;
+            }
+
+            var obj = {};
+            obj.ddpEmailFromText = emailFromText;
+            obj.txtSubjectText = subject;
+            obj.txtToText = toEmail;
+
+            $.ajax({
+                type: "POST",
+                url: "../Services/WebService1.asmx/checkCaseExists",
+                data: JSON.stringify(obj),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (msg) {
+
+                    if (msg.d === "Exists") {
+                        $("#lblSubjectExists").text("Case already registered for the same receiver");
+                        $("#lblSubjectExists").show();
+                    }
+                    else {
+                        $("#lblSubjectExists").hide();
+                    }
+                },
+                error: function (data) {
+                    console.log("Error:", data.responseText);
+                }
+            });
+        }
+
+
+        function autoInsertName() {
+            var url = ""
+
+            url = "../Services/WebService1.asmx/getNameFromEmail";
+
+
+            var obj = {};
+            obj.txtToValue = document.getElementById('txtTo').value;
+            obj.channelname = "Email";
+            $.ajax({
+                url: url,
+                data: JSON.stringify(obj),
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+
+                dataType: "json",
+                success: function (data) {
+                    if (data.d.substring(0, 6) == "Name: ") {
+                        var b = data.d.replace(data.d.substring(0, 6), "");
+                        document.getElementById('txtName').value = b;
+
+                    }
+                    else if (data.d == 'Name not found') {
+                        $('txtName').removeAttr('disabled');
+                    }
+                },
+
+                error: function (data, status, jqXHR) { alert(jqXHR); alert(data.responseText); }
+            });
+        };
+
+        function isScriptChar(evt) {
+            evt = (evt) ? evt : window.event;
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+
+            if (charCode == 60 || charCode == 62) {
+                return false;
+            }
+            return true;
+        };
+    </script>
+</body>
+
+</html>

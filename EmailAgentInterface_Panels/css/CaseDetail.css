@@ -1,0 +1,230 @@
+/* Dark mode styles for html tag */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #0a0a0a;
+}
+
+    html[data-theme="dark"] body {
+        background-color: #0a0a0a;
+        color: #ffffff;
+    }
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+}
+
+.container-fluid {
+    height: 100vh;
+}
+
+#mainRow {
+    height: 100%;
+    display: flex;
+}
+
+.lefttdiv, .middlediv, .rightdiv {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.lefttdiv {
+    background-color: #f8f9fa;
+    min-width: 220px;
+}
+
+.middlediv {
+    background-color: #ffffff;
+    flex-grow: 1;
+}
+
+.rightdiv {
+    background-color: #f1f1f1;
+}
+
+html[data-theme="dark"] .lefttdiv {
+    background-color: /* #111111;*/ #141d25;
+    color: #ffffff;
+    border-right: 1px solid #333333;
+    border-radius: 0 !important;
+}
+
+html[data-theme="dark"] .middlediv {
+    background-color: #000000;
+    color: #ffffff;
+    /*border-radius: 0 !important;*/
+}
+
+html[data-theme="dark"] .rightdiv {
+    background-color: #141d25;
+    color: #ffffff;
+    border-left: 1px solid #333333;
+    border-radius: 0 !important;
+}
+
+/*html[data-theme="dark"] * {
+    border-radius: 0 !important;
+}*/
+
+html[data-theme="dark"] .preEmailDiv {
+    background-color: #141d25;
+    color: #ffffff;
+    border: none;
+    /*border-radius: 0 !important;*/
+    padding: 8px;
+}
+html[data-theme="dark"] a,
+html[data-theme="dark"] .link,
+html[data-theme="dark"] [class*="link"],
+html[data-theme="dark"] [class*="Link"] {
+    color: #ffffff !important;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+html[data-theme="light"] a,
+html[data-theme="light"] .link,
+html[data-theme="light"] [class*="link"],
+html[data-theme="light"] [class*="Link"] {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+html[data-theme="light"] .rightdiv a,
+html[data-theme="light"] .rightdiv.link,
+html[data-theme="light"] .rightdiv[class*="link"],
+html[data-theme="light"] .rightdiv[class*="Link"] {
+    color: darkgreen !important;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+html[data-theme="dark"] a:hover,
+html[data-theme="dark"] .link:hover,
+html[data-theme="dark"] [class*="link"]:hover,
+html[data-theme="dark"] [class*="Link"]:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #ffffff;
+}
+
+/* Specific styling for history repeater links - WHITE */
+html[data-theme="dark"] .history-link,
+html[data-theme="dark"] .repeater-link,
+html[data-theme="dark"] [class*="history"],
+html[data-theme="dark"] [class*="repeater"],
+html[data-theme="dark"] [class*="History"],
+html[data-theme="dark"] [class*="Repeater"] {
+    color: #ffffff !important;
+}
+
+    html[data-theme="dark"] .history-link:hover,
+    html[data-theme="dark"] .repeater-link:hover,
+    html[data-theme="dark"] [class*="history"]:hover,
+    html[data-theme="dark"] [class*="repeater"]:hover,
+    html[data-theme="dark"] [class*="History"]:hover,
+    html[data-theme="dark"] [class*="Repeater"]:hover {
+        color: #ffffff !important;
+        border-bottom: 1px solid #ffffff;
+    }
+html[data-theme="dark"] table, html[data-theme="light"] table {
+    width: 100%;
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+    /*border: 1px solid #333333 !important;*/
+    padding: 6px;
+    background-color: #141d25;
+}
+
+html[data-theme="light"] th,
+html[data-theme="light"] td {
+    padding: 6px;
+}
+
+html[data-theme="dark"] th {
+    background-color: #222222;
+    color: #ffffff;
+    font-weight: 600;
+}
+.preEmailDiv {
+    /*border-radius: 35px 39px;*/
+    padding: 2%;
+    overflow: hidden;
+    background-color: white;
+    width: 100%;
+}
+
+#mainRow a:hover {
+    text-decoration: underline !important;
+}
+
+.btnLeftPanel {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    font-size: 12px;
+    padding: 5px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    width: 100%
+}
+
+    .btnLeftPanel:hover {
+        background: #1e7e34;
+        transform: scale(1.08);
+        box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .btnLeftPanel i {
+        font-size: 18px;
+        margin-right: 5px;
+    }
+
+html[data-theme="dark"] .btnLeftPanel {
+    background: #2a343d;
+    color: #ffffff;
+    border: 1px solid #444444;
+    box-shadow: none;
+    border-radius: 0 !important;
+    font-weight: 500;
+}
+
+    html[data-theme="dark"] .btnLeftPanel:hover {
+        background: #333333;
+        border-color: #555555;
+        transform: none;
+        box-shadow: none;
+    }
+html[data-theme="light"] .treeview table {
+    width: auto;
+    color: black;
+}
+    html[data-theme="dark"] .treeview table {
+        width: auto;
+        color:white;
+    }
+
+/*html[data-theme="dark"] #myWorkcodesModal .modal-body {*/
+    /*border: 1px solid #333333 !important;*/
+    /*padding: 0px;*/
+    /*background-color: #141d25;
+    color:white;
+}*/
+
+#myWorkcodesModal .modal-body td{
+    padding:0px;
+    background-color:transparent;
+}

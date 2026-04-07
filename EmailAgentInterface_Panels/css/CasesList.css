@@ -1,0 +1,384 @@
+﻿.repeater-container {
+    display: flex;
+    /*align-items: stretch;*/ /* Ensures both repeaters have the same height */
+    gap: 10px; /* Spacing between repeaters */
+    height: auto; /* Set a fixed height for both repeaters */
+
+     /*flex-direction: column;*/ /* Stack above-div & repeater properly */
+    width: 100%;
+    overflow: hidden; /* Prevent horizontal scrolling */
+}
+
+.repeater-left {
+    /*width: 40%;*/
+    /*display: flex;
+    flex-direction: column;
+    padding-left:5px;*/
+}
+.case-card.selected-case {
+    background-color:red;
+    color: white;
+}
+
+
+/* Small Screens: First repeater 100%, second repeater hidden */
+@media screen and (max-width: 768px) {
+    .repeater-left {
+        width: 100%;
+    }
+
+    .repeater-right {
+        display: none; /* Hide second repeater */
+    }
+}
+.scrollable-container {
+    flex: 1; /* Make it take full available height */
+    overflow-y: auto; /* Enable scrolling if content exceeds height */
+    max-height: 100%; /* Keep height same as left repeater */
+}
+/* Custom Scrollbar for Webkit Browsers (Chrome, Edge, Safari) */
+.scrollable-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable-container::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Light gray background */
+    border-radius: 10px;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1d9b43, #beb5b5); /* Gradient effect */
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0056b3, #003f7f);
+}
+
+/* For Firefox */
+.scrollable-container {
+    scrollbar-width: thin;
+    scrollbar-color: #007bff #f1f1f1;
+}
+.case-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 2px 0;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Ensures full width */
+    max-width: none; /* Removes any width limitation */
+}
+
+.case-header {
+    background-color: #beb5b5;
+    color: black;
+    padding: 6px;
+    font-weight: bold;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: left;
+}
+
+.case-body {
+    padding: 10px;
+}
+.case-body1 {
+    margin-top: 10px;
+    padding: 10px;
+    background: #eef;
+    border-radius: 5px;
+    /*font-weight: bold;*/
+}
+.case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+    gap: 10px;
+    width: 100%; /* Make grid take full width */
+}
+
+.case-item {
+    background: #f8f9fa;
+    padding: 2px;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    /*background: #ffffff;*/
+    /*border-radius: 10px;*/
+    /*border:none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);*/
+    margin-top: 20px;
+}
+
+.page-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    outline: none;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+}
+
+.page-btn:hover {
+    background: linear-gradient(135deg, #0056b3, #003f7f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.page-btn:disabled {
+    background: #d6d6d6;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.page-number {
+    font-size: 15px;
+    /*font-weight: bold;*/
+    color: #333;
+    padding: 10px 16px;
+    background: #f1f3f5;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.type-icon {
+    
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.move-left {
+    text-align: left;
+    margin-left: 0;
+    width:100%;
+}
+
+.move-right {
+    text-align: right;
+    margin-left: auto;
+    width:100%;
+}
+
+
+
+
+
+/* Chat Header */
+.chat-box-header {
+    background-color: #128C7E;
+    color: white;
+    padding: 12px 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+}
+
+.chat-box-link {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+}
+
+.chat-box-user {
+    font-weight: bold;
+}
+
+/* Chat Row */
+.chat-row {
+    display: flex;
+    width: 100%;
+    margin: 6px 0;
+}
+
+/* Incoming Messages */
+.chat-left {
+    justify-content: flex-start;
+}
+
+.chat-left .chat-bubble-wrap {
+    background-color: #e2ffc7;
+    color: #333;
+    border-radius: 15px 15px 15px 0;
+}
+
+/* Outgoing Messages */
+.chat-right {
+    justify-content: flex-end;
+}
+
+.chat-right .chat-bubble-wrap {
+    background-color: #dcf8c6;
+    color: black;
+    border-radius: 15px 15px 0 15px;
+}
+
+/* Chat Bubble */
+.chat-bubble-wrap {
+    max-width: 75%;
+    padding: 10px 15px;
+    font-size: 14px;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Chat Message Text */
+.chat-message-text {
+    margin: 0;
+}
+
+/* Timestamp */
+.chat-message-time {
+    font-size: 12px;
+    color: gray;
+    display: block;
+    text-align: right;
+    margin-top: 5px;
+}
+
+
+
+/* Email Card Container */
+.email-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 2px 0;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Email Header */
+.email-header {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eaeaea;
+    text-decoration:none;
+}
+
+/* Email Subject Link */
+.email-subject {
+    text-decoration: none;
+    color: #0078d4;
+    font-size: 18px;
+}
+
+/*.email-subject:hover {
+    text-decoration: underline;
+}*/
+
+/* Email Metadata */
+.email-meta {
+    padding: 10px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.email-meta-item {
+    margin-bottom: 5px;
+}
+
+/* Email Body */
+.email-body {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+
+/* Case List Header */
+.case-list-header {
+    background: #0078d4;
+    color: white;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    border-radius: 6px 6px 0 0;
+}
+
+/* Case Card */
+.case-card-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.case-card-container:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+/* Case Icons */
+.case-icon {
+    font-size: 22px;
+    margin-right: 12px;
+}
+
+.case-email { color: #0078d4; }    /* Email - Blue */
+.case-whatsapp { color: #25d366; } /* WhatsApp - Green */
+.case-webchat { color: #f39c12; }  /* WebChat - Orange */
+.case-default { color: #555; }     /* Default - Gray */
+
+/* Case Details */
+.case-details {
+    flex-grow: 1;
+}
+
+.case-title {
+    font-size: 16px;
+    /*font-weight: bold;*/
+    text-decoration: none;
+    color: #0078d4;
+}
+
+.case-title:hover {
+    text-decoration: none;
+}
+
+/* Case Metadata */
+.case-meta {
+    font-size: 14px;
+    color: #555;
+    margin-top: 4px;
+}
+
+

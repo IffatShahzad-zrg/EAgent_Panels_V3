@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <div class="modal-header" style="border-bottom:none;">
+        <button type="button" class="close" data-dismiss="modal" onclick="window.location.reload()">&times;</button>
+        <h2 class="modal-title">Initiate New Whatsapp Case</h2>
+    </div>
+    <div class="modal-body" style="padding-top:30px;padding-bottom:30px;padding-left:20px;padding-right:20px">
+        <table id="newWAModalTable">
+            <tr style="height:70px;">
+                <td>
+                    <h4><label id="lblErrors">From</label></h4>
+
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <select name="ddpEmailFrom" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" id="ddpEmailFrom"></select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>To</label></h4>
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <input id="txtTo" type="text" min="0" autocomplete="off" placeholder="92xxxxxxxxxx" pattern="^(?:\+?92|92)\d{10}$" oninput="check(this)" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" onkeyup="autoInsertName()" required />
+                    <!--<asp:RegularExpressionValidator ID="REVEmailId" ControlToValidate="txtTo" ErrorMessage="Please enter valid email" ValidationExpression="^((\+92)?(92)?)(3)([0-9]{9})$/gm"></asp:RegularExpressionValidator>-->
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>Name</label></h4>
+                </td>
+                <td> &nbsp; &nbsp; &nbsp; &nbsp;  </td>
+                <td>
+                    <input id="txtName" type="text" placeholder="Receiver Name" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" required />
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h4><label>Subject</label></h4>
+                </td>
+                <td>   &nbsp; &nbsp; &nbsp; &nbsp;</td>
+                <td>
+                    <input id="txtSubject" type="text" placeholder="Enter a Subject" autocomplete="off" style="width:325px; border-color:#b8b30b; border-radius:5px;resize:none" required />
+
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <h4><label id="lblError" style="display:none;color:red;"></label></h4>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="modal-footer">
+        <button id="btnGenCase" class="AddBtn" type="button" onclick="btnGenerateCaseClick(); return false;" >Generate Case</button>
+
+    </div>
+
+    <script>
+        $('.modal-body input').keypress(function (e) {
+            return e.keyCode !== 13;
+        });
+
+            var url = ""
+            
+            url = "../Services/WebService1.asmx/bindddpWAFrom";
+            
+            $.ajax({
+
+                type: "POST",
+                url: url,
+                data: {},
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: true,
+                success: function (msg) {
+                    var obj = JSON.parse(msg.d)
+
+
+                    for (i = 0 ; i < obj.Emails.length ; i++) {
+
+                            $('#ddpEmailFrom').append($('<option/>', {
+                                value: obj.Emails[i].MailboxId,
+                                text: obj.Emails[i].EmailId
+                            }));
+
+                    }
+                },
+                error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); alert(err.Message); }
+            });
+
+            function btnGenerateCaseClick() {
+               
+                if ($("#txtTo")[0].checkValidity() && $("#txtSubject")[0].checkValidity()) {
+
+                    var url = ""
+                   
+                    url = "../Services/WebService1.asmx/btnGenerateWACaseClick";
+                   
+                    var e = document.getElementById("ddpEmailFrom");
+                    //var value = e.value;
+                    var text = e.options[e.selectedIndex].text;
+                    var valaue = e.options[e.selectedIndex].value;
+                    var obj = {}
+                    obj.ddpEmailFromText = text;
+                    obj.txtSubjectText = document.getElementById("txtSubject").value;
+                    obj.txtToText = document.getElementById("txtTo").value;
+                    obj.ddpEmailFromValue = valaue;
+                    obj.txtNameText = document.getElementById("txtName").value;
+                    $.ajax({
+
+                        type: "POST",
+                        url: url,
+                        data: JSON.stringify(obj),
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        async: true,
+                        success: function (msg) {
+                           
+                            if (msg.d == "Case already in process for the same receiver") {
+
+                                document.getElementById("lblError").innerText = msg.d;
+                                document.getElementById("lblError").style.display = "block";
+                            }
+                            
+                            else {
+                                if (location.href.includes("Supervisor_Panel/")) {
+                                    location.href = msg.d;
+                                }
+                                else {
+                                    location.href = "../Supervisor_Panel/" + msg.d;
+                                }
+                            }
+                        },
+                        error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); alert(err.Message); }
+                    });
+                }
+                else {
+                    $("#txtTo")[0].reportValidity()
+                    $("#txtSubject")[0].reportValidity()
+                }
+            }
+            function autoInsertName() {
+            var url = ""
+           
+            url = "../Services/WebService1.asmx/getNameFromEmail";
+           
+            
+            var obj = {};
+            obj.txtToValue = document.getElementById('txtTo').value;;
+            obj.channelname = "Whatsapp";
+            $.ajax({
+                url: url,
+                data: JSON.stringify(obj),
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+
+                dataType: "json",
+                success: function (data) {
+                    if (data.d.substring(0, 6) == "Name: ") {
+                        var b = data.d.replace(data.d.substring(0, 6), "");
+                        document.getElementById('txtName').value = b;
+
+                    }
+                    else if (data.d == 'Name not found') {
+                        $('txtName').removeAttr('disabled');
+                    }
+
+                },
+
+                error: function (data, status, jqXHR) { alert(jqXHR); alert(data.responseText); }
+            });
+
+
+            };
+
+            function check(input) {
+                if (!/^(?:\+?92|92)\d{10}$/.test(input.value)) {
+                    input.reportValidity()
+                }
+            };
+    </script>
+</body>
+
+</html>

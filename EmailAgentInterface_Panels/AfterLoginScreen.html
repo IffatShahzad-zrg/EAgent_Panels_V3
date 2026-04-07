@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <script src="scripts/jquery.min.js"></script>
+
+    <link href="css/AfterLoginScreenUI.css" rel="stylesheet" />
+    <script>
+        $(document).ready(function () {
+
+            var progress = $('.progressbar .progress')
+
+            function counterInit(fValue, lValue) {
+
+                var counter_value = parseInt($('.counter').text());
+                counter_value++;
+
+                if (counter_value >= fValue && counter_value <= lValue) {
+
+                    $('.counter').text(counter_value + '%');
+                    progress.css({ 'width': counter_value + '%' });
+
+                    setTimeout(function () {
+                        counterInit(fValue, lValue);
+                    }, 50);
+
+
+                }
+
+            }
+
+            counterInit(0, 100);
+
+        });
+    </script>
+</head>
+<body>
+   <div>Welcome!</div> 
+    <div>
+        <img src="Images/LoginPageLogo.jpg" />
+    </div>
+    
+    <div class="counter">0</div>
+    <div class="progressbar" style="border-radius:27px;">
+        <span class="progress"></span>
+    </div>
+    <div class="row">
+        <div class="column">
+            <img src="Images/Junk.png" style="width:40px;height:40px;" />
+        </div>
+        <div class="column">
+            <img src="Images/Junk.png" style="width:40px;height:40px;" />
+        </div>
+        <div class="column">
+            <img src="Images/Junk.png" style="width:40px;height:40px;" />
+        </div>
+    </div>
+    <div style="z-index: 5555;position: absolute;top: 95%;right: 40%;">
+        <small>eAgent v3.0 | Powered by ZRG</small>
+        </div>
+</body>
+</html>

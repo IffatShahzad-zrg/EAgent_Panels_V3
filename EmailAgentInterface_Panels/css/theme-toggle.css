@@ -1,0 +1,284 @@
+﻿html[data-theme="light"] .highlight-newrow {
+    font-weight: bold;
+    color: darkblue;
+}
+
+html[data-theme="dark"] .highlight-newrow {
+    font-weight: bold;
+    color: lightblue;
+}
+
+
+
+html.no-transition *,
+html.no-transition {
+    transition: none !important;
+}
+
+/* ==================== BASE THEME BACKGROUNDS ==================== */
+html[data-theme="dark"] html,
+html[data-theme="dark"] body,
+html[data-theme="dark"] .main-content {
+    background-color: #2a343d;
+    min-height: 98vh;
+}
+
+html[data-theme="light"] html,
+html[data-theme="light"] body,
+html[data-theme="light"] .main-content {
+    background-color: white;
+    min-height: 98vh;
+}
+
+/* ==================== PAGE CONTENT ==================== */
+html[data-theme="dark"] .page-content {
+    background-color: #2a343d;
+    /*color: white;*/
+}
+
+html[data-theme="dark"] .form1 {
+    background-color: #2a343d;
+}
+html[data-theme="dark"] .odd, html[data-theme="dark"] .list-group-item {
+    background: transparent;
+}
+
+html[data-theme="dark"] .list-group-item-heading
+{
+    color:white;
+}
+/*html[data-theme="dark"] .list-group-item-text input[type=text],*/ html[data-theme="dark"] .list-group-item-text select {
+    background-color: #9999a5;
+    color: black;
+}
+
+#btnAdd,.btn {
+    width: 100%;
+}
+.AddBtn {
+    color: black;
+    border-radius: 4px;
+}
+
+html[data-theme="light"] .btn {
+    background-color: #75b969 !important;
+}
+html[data-theme="dark"] .btn {
+    color: black !important;
+}
+html[data-theme="dark"] .dataTables_wrapper .dataTables_length, html[data-theme="dark"] .dataTables_wrapper .dataTables_length,
+html[data-theme="dark"].dataTables_wrapper .dataTables_filter, html[data-theme="dark"] .dataTables_wrapper .dataTables_info,
+html[data-theme="dark"].dataTables_wrapper .dataTables_processing, html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled, html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+html[data-theme="dark"].dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    color: white !important;
+}
+/* ==================== TABLES ==================== */
+html[data-theme="dark"] table tr:hover {
+    background-color: lightgrey;
+    color: black;
+}
+html[data-theme="dark"] .modal-content, html[data-theme="dark"] .modal-footer {
+    background-color: #2a343d;
+    color: white;
+}
+html[data-theme="dark"] .table th {
+    background-color: #141d25;
+}
+html[data-theme="dark"] .table tr:first-child:hover {
+    color: white;
+}
+html[data-theme="dark"] .table {
+    color: white;
+}
+
+/* ==================== NAVBAR / SIDEBAR ==================== */
+html[data-theme="dark"] .no-skin .navbar .navbar-toggle,
+html[data-theme="dark"] .no-skin .sidebar-toggle {
+    background-color: #2a343d;
+}
+
+html[data-theme="light"] .no-skin .navbar .navbar-toggle,
+html[data-theme="light"] .no-skin .sidebar-toggle {
+    background-color: darkgreen;
+}
+
+html[data-theme="dark"] .no-skin .sidebar,
+html[data-theme="dark"] .no-skin .nav-list > li > a,
+html[data-theme="dark"] .no-skin .nav-list > li.active > a,
+html[data-theme="dark"] .no-skin .nav-list > li.active > a:focus,
+html[data-theme="dark"] .no-skin .nav-list > li.active > a:hover,
+html[data-theme="dark"] .no-skin .nav-list > li .submenu > li > a,
+html[data-theme="dark"] #navbar,
+html[data-theme="dark"] .ace-nav > li.light-blue > a,
+html[data-theme="dark"] .notReadyBtn,
+html[data-theme="dark"] .lblNotReady_Wait {
+    background-color: #141d25;
+    color: white;
+}
+
+html[data-theme="dark"] .lblNotReady_Wait {
+    background-color: white;
+    color: #141d25;
+}
+
+html[data-theme="dark"] .no-skin .nav-list > li .submenu > li > a:hover,
+html[data-theme="dark"] .no-skin .nav-list .open > a,
+html[data-theme="dark"] .no-skin .nav-list .open > a:focus,
+html[data-theme="dark"] .no-skin .nav-list .open > a:hover {
+    background-color: white;
+    color: black;
+}
+
+html[data-theme="light"] .no-skin .sidebar,
+html[data-theme="light"] .no-skin .nav-list > li > a,
+html[data-theme="light"] .no-skin .nav-list > li.active > a,
+html[data-theme="light"] .no-skin .nav-list > li.active > a:focus,
+html[data-theme="light"] .no-skin .nav-list > li.active > a:hover,
+html[data-theme="light"] .no-skin .nav-list > li .submenu > li > a,
+html[data-theme="light"] #navbar,
+html[data-theme="light"] .ace-nav > li.light-blue > a {
+    background-color: #489348;
+    color: white;
+}
+
+html[data-theme="dark"] .no-skin .nav-list > li .submenu > li.active:not(.open) > a {
+    background-color: #2a343d ;/*#2d2626;*/
+    color: #fff;
+}
+/* ==================== BREADCRUMBS ==================== */
+html[data-theme="dark"] .breadcrumbs,
+html[data-theme="dark"] .breadcrumb {
+    background-color: #9a9191;
+    color: white;
+}
+
+html[data-theme="light"] .breadcrumbs {
+    background-color: #f5f5f5;
+}
+
+/* ==================== TEXT ==================== */
+html[data-theme="dark"] .text-success {
+    color: white;
+}
+
+/* ==================== THEME TOGGLE BUTTON ==================== */
+.theme-toggle {
+    /*border-radius: 50%;
+    background: white;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    overflow: hidden;
+    margin-left: auto;
+     */
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+    .theme-toggle:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+
+    .theme-toggle:active {
+        transform: scale(0.98);
+    }
+
+    /* Default (Light) */
+    .theme-toggle::before {
+        content: '🌙';
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+/* Dark Mode */
+html[data-theme="dark"] .theme-toggle {
+    background: #1e293b;
+    border-color: #475569;
+    color: #fbbf24;
+}
+
+    html[data-theme="dark"] .theme-toggle::before {
+        content: '☀️';
+    }
+
+/* ==================== OPTIONAL SIZES ==================== */
+.theme-toggle-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.theme-toggle-lg {
+    width: 60px;
+    height: 60px;
+}
+
+/* ==================== FLOATING POSITION ==================== */
+.theme-toggle-floating {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 22px;
+}
+
+
+    .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .theme-switch .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: none;
+        border-radius: 34px;
+        height: 20px;
+        width: 40px;
+    }
+
+        .theme-switch .slider::before {
+            position: absolute;
+            content: "";
+            height: 15px;
+            width: 15px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: none;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    .theme-switch input:checked + .slider {
+        background-color: #1a1a1a; /* green when ON */
+        
+    }
+
+        .theme-switch input:checked + .slider::before {
+            transform: translateX(22px);
+            color: black;
+        }
+html[data-theme="dark"] .dropdown-menu.dropdown-close.dropdown-menu-right li > a:hover {
+    background-color: #141d25;
+    color:white;
+}

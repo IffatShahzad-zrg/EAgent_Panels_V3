@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <link href="../css/font-awesome/4.5.0/css/font-awesome_min.css" rel="stylesheet" />
+</head>
+<body>
+   
+    <!--Existing Case Modal-->
+
+    
+                <div class="modal-header" style="border-bottom:none;">
+                    <button type="button" class="close" data-dismiss="modal" onclick="window.location.reload()">&times;</button>
+                    <h2 class="modal-title" style="font-weight:400;">Go To Existing Case</h2>
+                </div>
+                <div class="modal-body" style="padding-top:30px;padding-bottom:30px;padding-left:20px;padding-right:20px;height:300px;overflow-y:scroll;">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:40%;">
+                                <input id="Textbox2" type="text" autocomplete="off" placeholder="Client address/number" style="width:100%; border-color:darkblue; border-radius:5px;resize:none" onkeydown="return (event.keyCode!=13);" onkeyup="return (event.keyCode!=13);"/>
+                                
+                            </td>
+                            <td>&nbsp;<br /><br /></td>
+                            <td style="width:40%;">
+                                <input id="Textbox1" type="text" placeholder="CaseId or subject " style="width:100%; border-color:darkblue; border-radius:5px;resize:none" onkeydown="return (event.keyCode!=13);" onkeyup="return (event.keyCode!=13);" />                                                                                     
+                            </td>
+                            <td>&nbsp;<br /><br /></td>
+                            <td>
+                                <input id="btnFetchCases" type="button" onclick="btnFetchCasesClick()" value="Fetch cases" style="border-radius:5px;color:black;" />                                
+                            </td>
+                        </tr>
+                    </table>
+                    <br />
+                    <div style="height:100%;">
+                        <!--<table>
+                            <tr>
+                                <td>-->
+                                    <center>                                        
+                                        <table class="table" id="rdlCases"></table>                                                                               
+                                    </center>
+                                    <!--<asp:Label ID="lblErrors" runat="server" CssClass="ErrorLabel" Text="" style="color:red;" Visible="false"></asp:Label>-->
+                                    <label id="lblErrors"></label><br>
+                                <!--</td>
+                            </tr>
+                        </table>-->
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="border-top:none">                    
+                    <button type="button" id="btnOpenCase" data-dismiss="modal" onclick="btnOpenCaseClick();" style="float: right; display: none; border-radius: 5px; color: black; margin-right: 10px;">Open Case</button>
+                    
+                </div>
+
+
+    
+    <script>
+        function btnFetchCasesClick() {
+            var url = ""
+            
+            url = "../Services/WebService1.asmx/btnFetchCasesClick";
+          
+            var obj = {};
+            obj.TextBox2Text = document.getElementById('Textbox2').value;
+            obj.TextBox1Text = document.getElementById('Textbox1').value;
+
+            $.ajax({
+
+                type: "POST",
+                url: url,
+                data: JSON.stringify(obj),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: true,
+                success: function (msg) {
+                    if (msg.d == "No Cases Found") {
+                       
+                        document.getElementById('lblErrors').innerHTML = msg.d;
+                    }
+                    else {
+                        document.getElementById('lblErrors').innerHTML = ""
+                        var table = $("[id*=rdlCases]");
+                        table.empty();
+                        $.each(msg.d, function () {
+                            
+                            var rdb = "<tr><td><input id='rb" + this.split(',')[0] + "' onclick='CheckedCategory(this)' type='radio' name='rbCases' value=" + this.split(',')[3] + " /></td><td><i class='fa fa-" + this.split(',')[1] + "'></i></td><td><label for=lbl" + this.split(',')[0] + ">" + "   " + this.split(',')[2] + "</label></td></tr>";
+                            table.append(rdb);
+                        });
+                    }
+                },
+                error: function (data, status, jqXHR) {  var err = JSON.parse(data.responseText); alert(err.Message); }
+
+            });
+        };
+
+        function CheckedCategory(checkedRadio) {
+            document.getElementById('btnOpenCase').style.display = "block";
+        };
+
+        function btnOpenCaseClick() {
+            var url = ""
+            
+            url = "../Services/WebService1.asmx/btnOpenCaseClick";
+            
+            var caseid =$("input[name='rbCases']:checked").val();
+            
+            var obj = {};
+            obj.caseid = caseid;
+            //ShowLoadingDiv();
+            $.ajax({
+
+                type: "POST",
+                url: url,
+                data: JSON.stringify(obj),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: true,
+                success: function (msg) {
+                    
+                    if (msg.d.substring(0, 4) == "move")
+                    {
+                        if (location.href.includes("Supervisor_Panel/")) {
+                            window.location.href = msg.d.split(',')[1] + "?id=" + caseid + "&existingCase=OutboundExisting";
+                        }
+                        else {
+
+                            window.location.href = "../Supervisor_Panel/" + msg.d.split(',')[1] + "?id=" + caseid + "&existingCase=OutboundExisting";
+                           
+                        }
+                        
+                    }
+                    else if (msg.d == "Call anotherUserWorkingModal()")
+                    {
+                        $('#UserWorkingModal').modal('show');
+                    }
+                },
+                error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); alert(err.Message); }
+            });
+        };
+
+        function ShowLoadingDiv() {
+            
+            document.getElementById("loadingdiv").style.display = "";
+        }
+    </script>
+</body>
+</html>

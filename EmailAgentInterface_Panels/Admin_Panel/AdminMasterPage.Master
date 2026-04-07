@@ -1,0 +1,339 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="AdminMasterPage.master.vb" Inherits="EmailAgentInterface_Panels.AdminMasterPage" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head runat="server">
+        <title>Admin Panel</title> 
+        <link rel="shortcut icon" href="../Images/favicon.ico"/>
+            <script>
+                (function () {
+                    const theme = localStorage.getItem('nightMode') === 'true'
+                        ? 'dark'
+                        : 'light';
+                    document.documentElement.setAttribute('data-theme', theme);
+                })();
+            </script>
+        <script src="../scripts/jquery.min.js"></script>
+        <script src="../scripts/jquery-ui_min.js"></script>
+        <script src="../scripts/jquery-ui.custom_min.js"></script>
+        <script src="../scripts/bootstrap_min.js"></script>
+        <script src="../scripts/PreventURLinMultilpeTabs.js"></script>
+        <script src="../scripts/ace-elements_min.js"></script>
+        <script src="../scripts/ace-extra_min.js"></script>
+        <script src="../scripts/ace_min.js"></script>
+        <script src="../scripts/excanvas_min.js"></script>
+         <script src="../scripts/theme-toggle.js"></script>
+
+
+        <link href="../css/bootstrap_min.css" rel="stylesheet" />
+        <link href="../css/font-awesome/4.5.0/css/font-awesome_min.css" rel="stylesheet" />    
+        <link href="../css/ace-rtl_min.css" rel="stylesheet" />
+        <link href="../css/ace_min.css" rel="stylesheet" />
+        <link href="../css/ace-skins_min.css" rel="stylesheet" />
+        <link href="../css/ace-part2_min_Green.css" rel="stylesheet" />
+        <link href="../css/ace-ie_min.css" rel="stylesheet" />
+
+        <link href="../css/jquery-ui.min.css" rel="stylesheet" />
+        <link href="../css/jquery.ui.core.min.css" rel="stylesheet" />
+        <link href="../css/jquery.ui.tabs.min.css" rel="stylesheet" />
+        <link href="../css/jquery.ui.theme.min.css" rel="stylesheet" />
+         <link href="../css/theme-toggle.css" rel="stylesheet" />
+
+        <asp:ContentPlaceHolder ID="cphHead" runat="server"></asp:ContentPlaceHolder>
+
+        <style>
+  
+        </style>
+
+    </head>
+   
+<body class="no-skin" style="padding-right: 1px;">
+    <audio src="../audio/Click-Tab.mp3" id="clickAudio" style="display: none"></audio>
+    <form id="form1" runat="server">
+
+        <div id="navbar" class="navbar navbar-default ace-save-state navbar-fixed-top">
+            <div class="navbar-container ace-save-state" id="navbar-container">
+                <button type="button" class="navbar-toggle menu-toggler pull-left" id="menu-toggler" data-target="#sidebar">
+                    <span class="sr-only">Toggle sidebar</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <div class="navbar-header pull-left">
+                    <a class="navbar-brand">
+                       
+                        <small>
+                            
+                            <asp:Label ID="lblAppTitle" runat="server"></asp:Label>
+                        </small>
+                    </a>
+
+                </div>
+
+                <div class="navbar-buttons navbar-header pull-right" role="navigation">
+                    <ul class="nav ace-nav">
+                        <li>
+<%--                            <button type="button" style="border: none; background: none; font-size: 22px; cursor: pointer;" class="theme-toggle" id="nightModeToggle"></button>--%>
+                            <label class="theme-switch">
+                                <input type="checkbox" id="nightModeToggle" title="Dark Mode"/>
+                                <span class="slider"></span>
+                            </label>
+                        </li>
+                        <li>
+                            <button type="button" id="btnAudioToggle" style="border: none; background: none; font-size: 22px; cursor: pointer;">🔊</button>
+                        </li>
+                        <li class="light-blue dropdown-modal">
+                            <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                                <span>Welcome
+                                        <asp:Label ID="lblUserNameNavBar" runat="server" Text="UserName"></asp:Label>
+                                    <i class="ace-icon fa fa-caret-down"></i>
+                                </span>
+                            </a>
+                            <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+                                <li>
+                                    <a href="#" onclick="logoutClick();">
+                                        <i class="ace-icon fa fa-power-off"></i>
+                                        Logout
+                                    </a>
+                                    <audio src="../audio/Click-LogOut.mp3" id="loggedOutAudio" style="display: none"></audio>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-container ace-save-state" id="main-container">
+            <script type="text/javascript">
+                try { ace.settings.loadState('main-container') } catch (e) { }
+            </script>
+
+            <div id="sidebar" class="sidebar responsive ace-save-state sidebar-fixed">
+                <script type="text/javascript">
+                    try { ace.settings.loadState('sidebar') } catch (e) { }
+                </script>
+
+                <ul class="nav nav-list" id="topUl" runat="server">
+                    <li id="DepartmentsLi" runat="server" style="display: none;">
+                        <a href="Departments.aspx">
+                            <i class="menu-icon fa fa-dedent"></i>
+                            <span class="menu-text">Departments</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="GroupsLi" runat="server">
+                        <a href="Groups.aspx">
+                            <i class="menu-icon fa fa-tag"></i>
+                            <span class="menu-text">Groups</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="ChannelsLi" runat="server">
+                        <a href="Channels.aspx">
+                            <i class="menu-icon fa fa-connectdevelop"></i>
+                            <span class="menu-text">Channels</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="UsersLi" runat="server">
+                        <a href="Users.aspx">
+                            <i class="menu-icon fa fa-user"></i>
+                            <span class="menu-text">Users</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="MailboxesLi" runat="server">
+                        <a href="Mailboxes.aspx">
+                            <i class="menu-icon fa fa-envelope"></i>
+                            <span class="menu-text">Mailboxes</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="WorkcodesTopLi" runat="server">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="menu-icon fa fa-tags"></i>
+                            <span class="menu-text">Manage Workcodes</span>
+                        </a>
+                        <b class="arrow"></b>
+                        <ul id="WorkcodesSubmenuUL" runat="server" class="submenu">
+                            <li id="WorkCodeCategoryLi" runat="server">
+                                <a href="WorkCodeCategory.aspx">
+                                    <i class="menu-icon fa fa-cart-plus"></i>
+                                    <span class="menu-text">Workcode Category</span>
+                                </a>
+                                <b class="arrow"></b>
+                            </li>
+                            <li id="WorkCodeSubCategoryLi" runat="server">
+                                <a href="WorkCodeSubCategory.aspx">
+                                    <i class="menu-icon fa fa-codepen"></i>
+                                    <span class="menu-text">Workcode SubCategory</span>
+                                </a>
+                                <b class="arrow"></b>
+                            </li>
+                            <li id="WorkcodesLi" runat="server">
+                                <a href="WorkCodes.aspx">
+                                    <i class="menu-icon fa fa-tags"></i>
+                                    <span class="menu-text">Workcodes</span>
+                                </a>
+                                <b class="arrow"></b>
+                            </li>
+                        </ul>
+                    </li>
+                    <li id="QuickRepliesLi" runat="server">
+                        <a href="QuickReplies.aspx">
+                            <i class="menu-icon fa fa-reply"></i>
+                            <span class="menu-text">Quick Replies</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="AILi" runat="server">
+                        <a href="AIData.aspx">
+                            <i class="menu-icon fa fa-database"></i>
+                            <span class="menu-text">AI</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="PriorityTextLi" runat="server">
+                        <a href="PriorityText.aspx">
+                            <i class="menu-icon fa fa-key"></i>
+                            <span class="menu-text">Key Text</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="IntelligentRoutingLi" runat="server">
+                        <a href="IntelligentRouting.aspx">
+                            <i class="menu-icon fa fa-road"></i>
+                            <span class="menu-text">Intelligent Routing</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="EscalationLi" runat="server">
+                        <a href="Escalation.aspx">
+                            <i class="menu-icon fa fa-long-arrow-up"></i>
+                            <span class="menu-text">Escalations</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="PasswordPoliciesLi" runat="server">
+                        <a href="PasswordPolicies.aspx">
+                            <i class="menu-icon fa fa-file-text-o"></i>
+                            <span class="menu-text">Password Policies</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="AllowedIpAddressesLi" runat="server">
+                        <a href="IpAddresses.aspx">
+                            <i class="menu-icon fa fa-info-circle"></i>
+                            <span class="menu-text">Ip Address</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li id="SettingsLi" runat="server">
+                        <a href="Settings.aspx">
+                            <i class="menu-icon fa fa-cog"></i>
+                            <span class="menu-text">Settings</span>
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                </ul>
+
+                <div class="sidebar-toggle sidebar-collapse" id="sidebar-collapse">
+                    <i id="sidebar-toggle-icon" class="ace-icon fa fa-angle-double-left ace-save-state" data-icon1="ace-icon fa fa-angle-double-left" data-icon2="ace-icon fa fa-angle-double-right"></i>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="main-content-inner">
+                    <asp:ContentPlaceHolder ID="cphBreadCrumbs" runat="server"></asp:ContentPlaceHolder>
+
+                    <div class="page-content">
+                        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <asp:ContentPlaceHolder ID="cphPageContent" runat="server"></asp:ContentPlaceHolder>
+                                <div style="float: right;">
+                                    <asp:Label ID="lblTotalEntries" runat="server" Text="Total Entries: 0"></asp:Label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           <%-- <div class="footer">
+                <div class="footer-inner">
+                    <div class="footer-content">
+                        <span class="bigger-120">
+                            <span class="blue bolder">
+                                <asp:Label ID="lblAppTitle1" runat="server"></asp:Label></span>
+                        </span>
+                    </div>
+                </div>
+            </div>--%>
+        </div>
+        <script src="<%= ResolveUrl("~/scripts/audio-control.js") %>"></script>
+        <script>
+
+            $(document).ready(function () {
+                var audio = document.getElementById('clickAudio');
+
+                $('#<%= topUl.ClientID %> a').on('click', function (e) {
+                        var link = this;
+
+                        var href = $(link).attr('href');
+
+                        if (audio && localStorage.getItem("audioEnabled") !== "false") {
+                            audio.currentTime = 0;
+                            audio.volume = 0.5;
+                            audio.play().catch(function (err) {
+                                console.log("Audio blocked:", err);
+                            });
+                        }
+                        setTimeout(function () {
+                            window.location.href = href;
+                        }, 500);
+
+                        e.preventDefault();
+                    });
+                })
+
+            function logoutClick() {
+                if (confirm("Do you want to Logout?")) {
+                    var loggedOutAudio = document.getElementById("loggedOutAudio");
+                    if (loggedOutAudio && localStorage.getItem("audioEnabled") !== "false") {
+                        loggedOutAudio.volume = 0.5;
+                        loggedOutAudio.play();
+                        setTimeout(function () {
+                            window.location.assign('../Logout.aspx');
+                        }, 1000)
+                    }
+                    else {
+                        window.location.assign('../Logout.aspx');
+                    }
+                }
+            };
+
+            function preventBack() {
+                window.history.forward();
+            };
+
+            setTimeout("preventBack()", 0);
+
+            window.onunload = function () {
+                null
+            };
+
+            if ('ontouchstart' in document.documentElement) document.write("<script src='../scripts/jquery.mobile.custom.min.js'>" + "<" + "/script>");
+        </script>
+    </form>
+</body>
+</html>
+    
+   
+      
+        
+    
+
+    
+    

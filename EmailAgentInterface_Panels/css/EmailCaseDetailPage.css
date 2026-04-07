@@ -1,0 +1,652 @@
+﻿.email-container {
+    width: 100%;
+    margin: 10px auto;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px;
+    background-color: #fff;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.email-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+    .email-table td {
+        padding: 4px 8px;
+        vertical-align: middle;
+    }
+
+.email-label {
+    font-weight: bold;
+    color: #333;
+    width: 150px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.email-input {
+    width: calc(100% - 20px);
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    display: block;
+    box-sizing: border-box;
+}
+
+.email-checkbox {
+    transform: scale(1);
+    margin-left: 3px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    color: #007bff;
+    padding: 2px;
+    margin-left: 5px;
+    display: inline-block;
+}
+
+    .btn-icon:hover {
+        color: #0056b3;
+    }
+
+.file-upload {
+    width: auto;
+}
+
+.dropdown-quick-reply {
+    width: 100%;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+
+.btn-send, .btn-forward {
+    background-color: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+}
+
+    .btn-send:hover {
+        background-color: #218838;
+    }
+
+.btn-forward {
+    background-color: #17a2b8;
+    margin-left: 5px;
+}
+
+    .btn-forward:hover {
+        background-color: #138496;
+    }
+
+@media (max-width: 480px) {
+    .email-container {
+        width: 100%;
+        padding: 5px;
+    }
+
+    .email-input {
+        width: 100%;
+    }
+
+    .btn-icon {
+        margin-top: 5px;
+        display: block;
+    }
+}
+
+.collapsible {
+    background-color: #3e8b57;
+    color: white;
+    cursor: pointer;
+    padding: 3px 6px 6px 6px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 12px;
+}
+
+.collapsible1 {
+    background-color: #ecf4a0;
+    color: white;
+    cursor: pointer;
+    padding: 3px 6px 6px 6px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 12px;
+}
+
+.colLbl {
+    /*color: white;*/
+    margin: 0px 4px 0px 4px;
+    text-align: left;
+    outline: none;
+    font-size: 12px;
+   
+}
+html[data-theme="light"] .chatTable {
+    width: 100%;
+    background-color: #3e8b57;
+}
+html[data-theme="dark"] .chatTable {
+    width: 100%;
+    background-color: #141d25;
+}
+input[type='file'] {
+    color: transparent; /* Hides your "No File Selected" */
+    /*direction: rtl;*/ /* Sets the Control to Right-To-Left */
+}
+.colLbl1 {
+    background-color: #ffffed;
+    color: black;
+    margin: 4px;
+    text-align: left;
+    outline: none;
+    font-size: 12px;
+}
+
+.content {
+    overflow: hidden;
+    padding: 0px 0px 0px 6px;
+    background-color: #f1f1f1;
+    display: none;
+    margin: 0;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+#replyDiv::-webkit-scrollbar-track {
+    background: #F5F5F5;
+}
+
+#replyDiv::-webkit-scrollbar {
+    width: 5px;
+    background-color: #F5F5F5;
+}
+
+#replyDiv::-webkit-scrollbar-thumb {
+    background-color: #555;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.row1 {
+    margin-left: -5px;
+    margin-right: -5px;
+}
+
+.column1 {
+    float: left;
+    padding: 5px;
+}
+
+.row1::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+.ui-dialog .ui-dialog-buttonpane {
+    text-align: center;
+}
+
+    .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+        float: none;
+    }
+
+.ui-dialog.dialog-dialog {
+    font-family: Arial;
+}
+
+.noTitleStuff .ui-dialog-titlebar {
+    display: none;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+   
+
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #1e7e34;
+        transform: scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+/* Secondary Button */
+.btn-secondary {
+    background: linear-gradient(135deg, #17a2b8, #117a8b);
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background: #0f6674;
+        transform: scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+/* Warning Button */
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: white;
+}
+
+    .btn-warning:hover {
+        background: #d39e00;
+        transform: scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+/* Danger Button */
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    color: white;
+}
+
+    .btn-danger:hover {
+        background: #a71d2a;
+        transform: scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+/* Disabled Button */
+.btn-disabled {
+    background: #6c757d;
+    color: white;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn i {
+    margin-right: 5px;
+}
+
+/* ENHANCED DARK MODE - CLEAN & PROFESSIONAL */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #000000;
+}
+
+    html[data-theme="dark"] body {
+        background-color: #000000;
+        color: #ffffff;
+    }
+
+   
+  
+    html[data-theme="dark"] .email-container {
+        background-color: #111111;
+        border: none;
+        color: #ffffff;
+        box-shadow: none;
+        border-radius: 0 !important;
+        padding: 5px;
+    }
+
+    html[data-theme="dark"] .email-label {
+        color: #cccccc;
+        font-weight: 600;
+    }
+
+    html[data-theme="dark"] .email-input {
+        background-color: #141d25;
+        border: 1px solid #444444;
+        color: #ffffff;
+        border-radius: 0 !important;
+    }
+
+        html[data-theme="dark"] .email-input::placeholder {
+            color: #666666;
+        }
+
+    html[data-theme="dark"] .dropdown-quick-reply {
+        background-color: #141d25;
+        border: 1px solid #444444;
+        color: #ffffff;
+        border-radius: 0 !important;
+    }
+
+  
+   
+    /* Dark mode collapsible sections - NO BORDER RADIUS */
+    html[data-theme="dark"] .collapsible {
+        background-color: #2a343d;
+        color: #ffffff;
+        /*border: 1px solid #333333;
+        border-radius: 0 !important;
+        margin: 2px 0;*/
+    }
+
+        html[data-theme="dark"] .collapsible:hover {
+            background-color: #2a2a2a;
+        }
+
+    html[data-theme="dark"] .collapsible1 {
+        background-color: #333300;
+        color: #ffffff;
+        border: 1px solid #444400;
+        border-radius: 0 !important;
+    }
+
+    html[data-theme="dark"] .content {
+        background-color: #141d25;
+        color: #ffffff;
+        border: 1px solid #333333;
+        border-top: none;
+        border-radius: 0 !important;
+        margin: 0;
+    }
+
+    html[data-theme="dark"] .colLbl1 {
+        background-color: #141d25;
+        color: #ffffff;
+        border-radius: 0 !important;
+    }
+
+    /* DARK MODE BUTTONS - NO BORDER RADIUS */
+    html[data-theme="dark"] .btn-send,
+    html[data-theme="dark"] .btn-forward {
+        background: #333333;
+        color: #ffffff;
+        box-shadow: none;
+        border: 1px solid #444444;
+        border-radius: 0 !important;
+        font-weight: 500;
+    }
+
+        html[data-theme="dark"] .btn-send:hover {
+            background: #444444;
+            border-color: #555555;
+        }
+
+    html[data-theme="dark"] .btn-forward {
+        background: #222222;
+    }
+
+        html[data-theme="dark"] .btn-forward:hover {
+            background: #333333;
+        }
+
+    /* Dark mode primary buttons */
+    html[data-theme="dark"] .btn-primary {
+        background: #2a2a2a;
+        color: #ffffff;
+        border: 1px solid #444444;
+        border-radius: 0 !important;
+        box-shadow: none;
+    }
+
+        html[data-theme="dark"] .btn-primary:hover {
+            background: #3a3a3a;
+            border-color: #555555;
+            transform: none;
+            box-shadow: none;
+        }
+
+    
+    
+    /* Dark mode btn-icon */
+    html[data-theme="dark"] .btn-icon {
+        color: #ffffff;
+    }
+
+        html[data-theme="dark"] .btn-icon:hover {
+            color: #cccccc;
+        }
+
+    /* DARK MODE LINKS - WHITE COLOR */
+   
+    /* Dark mode scrollbar */
+    html[data-theme="dark"] ::-webkit-scrollbar-track {
+        background: #111111;
+    }
+
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+        background: #333333;
+    }
+
+        html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+            background: #444444;
+        }
+
+    html[data-theme="dark"] #replyDiv::-webkit-scrollbar-track {
+        background: #111111;
+    }
+
+    html[data-theme="dark"] #replyDiv::-webkit-scrollbar-thumb {
+        background-color: #333333;
+    }
+
+    /* Dark mode dialog - NO BORDER RADIUS */
+    html[data-theme="dark"] .ui-dialog {
+        background-color: #111111;
+        color: #ffffff;
+        border: 1px solid #333333;
+        border-radius: 0 !important;
+    }
+
+    html[data-theme="dark"] .ui-dialog-titlebar {
+        background-color: #222222;
+        color: #ffffff;
+        border-bottom: 1px solid #333333;
+        border-radius: 0 !important;
+    }
+
+    /* Dark mode checkboxes and inputs */
+    html[data-theme="dark"] input[type="checkbox"] {
+        accent-color: #666666;
+    }
+
+    html[data-theme="dark"] input[type="text"],
+    html[data-theme="dark"] input[type="email"],
+    html[data-theme="dark"] input[type="password"],
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] select {
+        background-color: #141d25;
+        border: 1px solid #333333;
+        color: #ffffff;
+        border-radius: 0 !important;
+    }
+
+        html[data-theme="dark"] input:focus,
+        html[data-theme="dark"] textarea:focus,
+        html[data-theme="dark"] select:focus {
+            border-color: #666666;
+            box-shadow: none;
+            outline: 2px solid #444444;
+        }
+
+    /* Dark mode file upload */
+    html[data-theme="dark"] .file-upload {
+        /*background-color: #222222;
+        border: 1px solid #333333; 
+       color: #ffffff;*/
+        border-radius: 0 !important;
+    }
+
+   
+    
+
+    /* Dark mode borders for all elements */
+    html[data-theme="dark"] .border,
+    html[data-theme="dark"] [class*="border"] {
+        border-color: #333333 !important;
+    }
+
+    /* Remove rounded corners from all elements */
+    html[data-theme="dark"] .rounded,
+    html[data-theme="dark"] .rounded-circle,
+    html[data-theme="dark"] .rounded-pill,
+    html[data-theme="dark"] [class*="rounded"] {
+        border-radius: 0 !important;
+    }
+
+    /* Enhanced contrast for better readability */
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] h5,
+    html[data-theme="dark"] h6 {
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    /* Status indicators in dark mode */
+    html[data-theme="dark"] .status-active,
+    html[data-theme="dark"] .status-success {
+        color: #4CAF50;
+        background-color: rgba(76, 175, 80, 0.1);
+        border: 1px solid rgba(76, 175, 80, 0.3);
+        border-radius: 0 !important;
+    }
+
+    html[data-theme="dark"] .status-warning {
+        color: #FFC107;
+        background-color: rgba(255, 193, 7, 0.1);
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        border-radius: 0 !important;
+    }
+
+    html[data-theme="dark"] .status-error,
+    html[data-theme="dark"] .status-danger {
+        color: #F44336;
+        background-color: rgba(244, 67, 54, 0.1);
+        border: 1px solid rgba(244, 67, 54, 0.3);
+        border-radius: 0 !important;
+    }
+
+    /* Smooth transitions for theme switching */
+    html[data-theme="dark"] .lefttdiv,
+    html[data-theme="dark"] .middlediv,
+    html[data-theme="dark"] .rightdiv,
+    html[data-theme="dark"] .email-container,
+    html[data-theme="dark"] .email-input,
+    html[data-theme="dark"] .dropdown-quick-reply,
+    html[data-theme="dark"] .preEmailDiv,
+    html[data-theme="dark"] .content,
+    html[data-theme="dark"] .btn,
+    html[data-theme="dark"] .btn-send,
+    html[data-theme="dark"] .btn-forward,
+    html[data-theme="dark"] .btn-primary,
+    html[data-theme="dark"] .btn-secondary,
+    html[data-theme="dark"] .btn-warning,
+    html[data-theme="dark"] .btn-danger,
+    html[data-theme="dark"] .btnLeftPanel,
+    html[data-theme="dark"] a,
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] select {
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
+    }
+
+
+.action-btn {
+    pointer-events: auto;
+}
+
+    .action-btn.is-active {
+        pointer-events: none; /* disable active button */
+    }
+
+/* LIGHT MODE */
+html[data-theme="light"] .action-btn.is-active {
+    background-color: grey;
+    color: white;
+    font-size:larger;
+    font-weight:bold;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .action-btn.is-active {
+    background-color: #555;
+    color: white;
+    font-size: larger;
+    font-weight: bold;
+}
+
+
+.email-action-row td {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.file-upload {
+    max-width: 200px;
+}
+
+.dropdown-quick-reply {
+    min-width: 180px;
+}
+
+.action-buttons {
+    text-align: right;
+    padding-right: 20px;
+}
+
+    .action-buttons a {
+        display: inline-block;
+        margin-left: 8px;
+        color: white;
+        text-decoration: none;
+    }

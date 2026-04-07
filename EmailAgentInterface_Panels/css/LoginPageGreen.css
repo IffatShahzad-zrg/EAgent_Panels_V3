@@ -1,0 +1,231 @@
+﻿body{
+    background-color:white;/*;#9fbca0*/
+    overflow-x:hidden;
+}
+.input-container {
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  width: 100%;
+  margin-bottom: 15px;
+  padding-top:25px;
+}
+
+.icon {
+  padding: 15px 8px 8px 8px;
+  background: #194618;
+  color: #b7c2b8;
+  min-width: 50px;
+  text-align: center;
+    border-bottom-left-radius:15px;
+  border-top-left-radius:15px;
+}
+.pwd{
+	position: relative;
+}
+.p-viewer {
+	z-index: 9999;
+	position: absolute;
+	top: 30%;
+	right: 10px;
+}
+.progressbar {
+  position: relative;
+  max-width: 700px;
+  width: 100%;
+  margin: 10px auto 0;
+  height: 30px;
+  background: #274545;
+  overflow: hidden;
+}
+
+span.progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: #326666;
+    transition: all .1s;
+}
+.AfterLoginScreen{
+    
+    font-size: 22px;
+     font-family: Arial, Verdana, Geneva, Tahoma, sans-serif;
+  line-height: 1.6;
+ max-width:100%;
+  width: 30%;
+}
+
+.fa-eye {
+	color: #000;
+}
+input[type=checkbox]:checked + .label {
+  background: #f00;
+  color: #fff;
+  /* background-image: url("checked.png"); */
+}
+.input-field {
+  width: 100%;
+  padding: 10px;
+  outline: none;
+  /*background-color:#3f6142;*/
+  border-bottom-right-radius:15px;
+  border-top-right-radius:15px;
+}
+
+.input-field:focus {
+  border: 2px solid dodgerblue;
+}
+
+/* Set a style for the submit button */
+.btn {
+  background-color: dodgerblue;
+  color: white;
+  padding: 15px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.btn:hover {
+  opacity: 1;
+}
+
+.loginBtn:hover {
+    background-color:darkgreen;
+  opacity: 1;
+}
+.slide-box {
+  display: block;
+  position: relative;
+   left: 0%;
+  opacity: 1;
+  width: 100px;
+  height: 100px;
+  background: #a00;
+  animation: slide 3s 1 linear forwards;
+  
+  /*
+	animation-name: slide;
+	animation-duration: 1s;
+	animation-iteration-count: 1;
+	animation-timing-function: linear;
+	animation-fill-mode: forwards;
+ */
+}
+
+@keyframes slide {
+  0% {
+   left: 0%;
+  opacity: 1;
+  }
+  99% {
+    left: 99%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+    display: none;
+  }
+}
+
+.loginCard {
+    display: inline-block;
+    position: fixed;
+    top: 20%; 
+    left: 0;
+    right: 0;
+    width: 40%;
+    height: initial;
+    margin: auto;
+    background-color: #d1ddd3;    
+    border:1px solid lightgrey;
+    border-radius:3%;
+    font-family:Arial;
+}
+.list-group{
+   background-color:  #cfdbd1;
+}
+
+
+.lblNotReady_Wait
+{
+    font-family:Arial;
+    color: blue;
+    font-weight:bold;
+}
+
+.txtBox {
+    border:none;
+    border-bottom:2px solid grey;
+    width: 100%;
+    height: 34px;
+    padding: 6px 12px;
+    background-color: #fff;
+}
+
+.loginBtn
+{
+    /*border-radius:40%;*/
+    border-radius:17px 21px;
+         /*15px 50px 30px 5px;*/
+    padding:2%;
+background-color:#426044;
+color:white;
+        width: 100%;
+    height: auto;
+    /*border-radius:30%;*/
+}
+.check-text input {
+  display: none;
+}
+.check-text input ~ .checked {
+  display: none;
+}
+.check-text input:checked ~ .checked {
+  display: inline-block;
+}
+.check-text input:checked ~ .unchecked {
+  display: none;
+}
+.notReadyBtn
+{
+    
+    border-radius:17px 21px;
+        
+    padding:2%;
+    margin:12px;
+    width: 40%;
+    height: auto;
+    background-color:darkgreen;
+    color:white;
+    
+}
+.notReadyBtn:hover {
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+}
+ .ErrorLabel
+        {
+            display: block;
+            font-family: Arial;
+            font-size: 8pt;
+            color: #E00500;
+        }
+
+ .NotReadyTimerLabel
+        {
+            display: block;
+            font-family: Arial;
+            font-size: 20pt;
+            color: black;
+        }
+
+ @media screen and (max-width: 610px) {
+
+img { display: none; }
+
+}

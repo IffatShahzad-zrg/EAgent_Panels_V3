@@ -1,0 +1,43 @@
+﻿.myfiltertable {
+   
+      border: none;
+      width: 100%;
+      background-color: white;
+    }
+    .myfiltertable-head {
+     
+      border: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .myfiltertable-head td {
+     
+      border: none;
+    }
+    .myfiltertable-body {
+     
+      border: none;
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .myfiltertable-body td {
+
+
+      border: none;
+      border-top: 0;
+    }
+    .myfiltertable-footer {
+      
+      border: none;
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .myfiltertable-footer td {
+     
+      border: none;
+      border-top: 0;
+    }

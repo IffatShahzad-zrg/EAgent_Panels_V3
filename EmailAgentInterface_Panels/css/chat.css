@@ -1,0 +1,99 @@
+﻿
+.text{
+    width:100%;display:flex;flex-direction:column;
+}
+.text > p:first-of-type{
+    width:100%;margin-top:0;margin-bottom:auto;line-height: 13px;font-size: 15px;
+}
+.text > p:last-of-type{
+    width:100%;text-align:right;color:rgba(0,0,0,0.45);margin-bottom:-7px;margin-top:auto;
+}
+
+.avatar{
+    display:flex;
+    background:none;
+    align-items:center;
+    width:auto;
+    float:left;
+    padding-right:5px;
+    border:none;
+}
+.avatar1{
+    display:flex;
+    background:none;
+    align-items:center;
+    width:auto;
+    
+    border:none;
+}
+.macro{
+    margin-top:5px;width:85%;border-radius:15px;padding:10px;display:flex;
+}
+html[data-theme="dark"] .msj-rta {
+    background-color: #414147;
+    color: #ffffff;
+    float: right;
+    
+}
+
+html[data-theme="light"] .msj-rta {
+    float: right;
+    
+    background-color: #e3f6b6;
+}
+    html[data-theme="light"] .msj-rta > p > a {
+        color: #393939;
+    }
+html[data-theme="dark"] .msj {
+    float: left;
+    background-color: #414147;
+    color: #ffffff;
+}
+html[data-theme="light"] .msj {
+    float: left;
+    background-color: ghostwhite;
+}
+html[data-theme="dark"] .txtBody, html[data-theme="dark"] .txtBody::placeholder {  
+    background-color: #414147;
+    color: #ffffff;
+}
+html[data-theme="light"] .txtBody, html[data-theme="light"] .txtBody::placeholder { 
+    /*background-color: #414147;*/
+    color: black;
+}
+
+html[data-theme="dark"] #ctl00_cphPageContent_txtNotes {
+    background-color: transparent;
+    color:white;
+}
+
+body > div > div > div:nth-child(2) > span {
+    background: whitesmoke;
+    padding: 10px;
+    font-size: 21px;
+    border-radius: 50%;
+}
+body > div > div > div.msj-rta.macro{
+    /*margin:auto;margin-left:1%; */     
+}
+#chatli {
+    width:100%;
+    list-style-type: none;
+    
+}
+
+input:focus{
+    outline: none;
+}        
+::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: #d4d4d4;
+}
+::-moz-placeholder { /* Firefox 19+ */
+    color: #d4d4d4;
+}
+:-ms-input-placeholder { /* IE 10+ */
+    color: #d4d4d4;
+}
+:-moz-placeholder { /* Firefox 18- */
+    color: #d4d4d4;
+}  

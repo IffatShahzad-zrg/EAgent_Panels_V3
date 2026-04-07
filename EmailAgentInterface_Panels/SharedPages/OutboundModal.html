@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <link href="../css/LoginPage.css" rel="stylesheet" />
+    <!--<link href="../css/LoginPage.css" rel="stylesheet" />-->
+</head>
+<body>
+    <div class="modal-header" style="border-bottom:none;">
+        <button type="button" class="close" data-dismiss="modal" onclick="window.location.reload()">&times;</button>
+        <h2 class="modal-title" style="font-weight:400;">Outbound</h2>
+    </div>
+    <div class="modal-body" style="padding-top:20px;padding-bottom:30px;padding-left:10px;padding-right:0px">
+        <table style="width:100%;align-items:center;">
+            <tr style="width:100%;">
+                <td style="width:33%;" align="center">
+                    <a href="../SharedPages/newEmailCaseModal.html" data-dismiss="modal" class="notReadyBtn" style=" padding:5%;" data-target="#newCaseModal" data-toggle="modal" onclick="btnToReadyOutboundClick();">Initiate email case</a>
+                </td>
+                <td style="width:33%;" align="center">
+                    <a href="../SharedPages/newWhatsappCaseModal.html" data-dismiss="modal" class="notReadyBtn" style=" padding:5%;" data-target="#newWACaseModal" data-toggle="modal" onclick="btnToReadyOutboundClick();">Initiate whatsapp case</a>
+                </td>
+                <td style="width:33%;" align="center">
+                    <a href="../SharedPages/ExistingModal.html" class="notReadyBtn" data-dismiss="modal" style=" padding:5%;" data-target="#existingCaseModal" data-toggle="modal">Existing case</a>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+       
+        function btnToReadyOutboundClick() {
+            //stopTimerWaitScreen();
+
+            var obj = {};
+            obj.UserState = 'Outbound';
+
+            var str = JSON.stringify(obj);
+            $.ajax({
+                url: '../Services/WebService1.asmx/ToReadyOutbound',
+                data: str,
+                type: "POST",                
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+
+                    if (data.d == "1") {
+                        //$("#newCaseModal").modal('show');
+                    }
+                    else if (data.d.substring(0, 11) == "Exception: ") {
+                        alert(data.d);
+                    }
+                     
+                },
+
+                error: function (data, status, jqXHR) { var err = JSON.parse(data.responseText); alert(err.Message); }
+            });
+        }
+       
+    </script> 
+</body>
+</html>

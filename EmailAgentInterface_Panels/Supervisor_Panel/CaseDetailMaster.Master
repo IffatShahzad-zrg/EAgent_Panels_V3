@@ -1,0 +1,228 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="CaseDetailMaster.Master.vb" Inherits="EmailAgentInterface_Panels.CaseDetailMaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Case Detail</title> 
+    <link rel="shortcut icon" href="../Images/favicon.ico"/>
+			
+        	
+<script>
+    (function () {
+        const theme = localStorage.getItem('nightMode') === 'true'
+            ? 'dark'
+            : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>		 
+    <script src="../scripts/jquery.js"></script>
+    <script src="../scripts/jquery.min.js"></script>
+    <script src="../scripts/jquery-ui_min.js"></script>
+    <script src="../scripts/jquery-ui.custom_min.js"></script>
+    <script src="../scripts/bootstrap_min.js"></script>
+    <script src="../scripts/theme-toggle.js"></script>
+    <script src="../scripts/ace-elements_min.js"></script>
+    <script src="../scripts/ace-extra_min.js"></script>
+    <script src="../scripts/ace_min.js"></script>
+    <script src="../scripts/excanvas_min.js"></script>
+
+    <link href="../css/bootstrap_min.css" rel="stylesheet" />
+    <link href="../css/font-awesome/4.5.0/css/font-awesome_min.css" rel="stylesheet" />
+    <link href="../css/ace-rtl_min.css" rel="stylesheet" />
+    <link id="aceMinCss" runat="server" href="../css/ace_min_green.css" rel="stylesheet" type="text/css" />
+    
+    <link href="../css/ace-skins_min.css" rel="stylesheet" />
+    <link href="../css/ace-part2_min.css" rel="stylesheet" />
+    <link href="../css/ace-ie_min.css" rel="stylesheet" />
+    
+    <link href="../css/jquery.ui.core.min.css" rel="stylesheet" />
+    <link href="../css/jquery-ui.min.css" rel="stylesheet" />  
+    <link href="../css/jquery.ui.tabs.min.css" rel="stylesheet" />
+    <link href="../css/jquery.ui.theme.min.css" rel="stylesheet" />
+             <link href="../css/theme-toggle.css" rel="stylesheet" />      
+    <asp:ContentPlaceHolder ID="cphHead" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <script> 
+        var validNavigation = 0;
+        function bindDOMEvents() {
+
+            window.addEventListener("unload", function () {
+
+                if (validNavigation == 0) {
+                    $.ajax({
+                        type: "POST",
+                        url: "../Services/WebService1.asmx/CallLogoutOnCross",
+                        data: '{}',
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.d == true) {
+
+                            }
+                        },
+                        failure: function (response) {
+
+                        }
+                    });
+                }
+            });
+
+            navigation.addEventListener('navigate', () => {
+                validNavigation = 1;
+
+            });
+
+            $(document).keydown(function (e) {
+                var key = e.which || e.keyCode;
+
+                if (key == 116) {
+                    validNavigation = 0;
+                }
+            });
+
+            $("#ctl00_cphPageContent_btnMarkNoReply").bind("click", function () {
+                validNavigation = 1;
+
+            });
+            $("#ctl00_cphPageContent_btnMarkJunk").bind("click", function () {
+                validNavigation = 1;
+
+            });
+            $("#ctl00_cphPageContent_btnSendAfterPopUp").bind("click", function () {
+                validNavigation = 1;
+
+            });
+
+            $("form").bind("submit", function () {
+                validNavigation = 1;
+            });
+
+            $("input[type=submit]").bind("click", function () {
+                validNavigation = 1;
+            });
+            $(document).on("submit", "form", function (event) {
+                validNavigation = 1;
+            });
+        }
+        $(document).ready(function () {
+
+            window.addEventListener("beforeunload", function (event) {
+
+                if (validNavigation == 0) {
+                    event.returnValue = "Do Logout here";
+                }
+            });
+            bindDOMEvents();
+        });
+
+    </script>
+</head>
+<body class="no-skin" id="boddy" style="padding-right: 1px;">
+    <form id="form1" runat="server">
+      
+        <style>
+            .radioButtonList label {
+                width: auto;
+                display: inline;
+                padding-left: 20px;
+                font-size: 12pt;
+            }
+            .theme-switch {
+                position: relative;
+                display: inline-block;
+                width: 50px;
+                cursor: pointer;
+                    height: 0px;
+    margin-top: unset;
+            }
+        </style> 
+         
+        
+        <div id="navbar" class="navbar navbar-default ace-save-state navbar-fixed-top">
+            
+            <div class="navbar-container ace-save-state" id="navbar-container">
+                
+                <div class="navbar-header pull-left">
+                    
+                    <a id="homeIconRedirect" href="#" runat="server" class="navbar-brand clickHomeIcon" clientidmode ="Static" onclick="homeIconClicked()">
+                        <small>
+                        <i class="fa fa-home"></i> 
+                        </small>
+                    </a>
+                  
+                   
+					
+                </div>
+              
+                <asp:Button ID="btnHomeIcon" runat="server" Text="Button" style="display:none;" OnClick="btnHomeIcon_Click"/>
+               
+                <div class="pull-right navbar-brand" style="text-decoration:none;" >
+                    
+<%--                          <button style="border:none;background:none;font-size:22px;cursor:pointer;" class="theme-toggle" id="nightModeToggle" type="button"></button>             --%>
+				
+
+                                                 <label class="theme-switch">
+                                <input type="checkbox" id="nightModeToggle" title="Dark Mode"/>
+                                <span class="slider"></span>
+                            </label>
+                       
+                                
+                </div>
+               
+
+                
+            </div>
+            <!-- /.navbar-container -->
+        </div>
+    
+
+        <div class="main-container ace-save-state" style="height:100%;" id="main-container">
+            <script type="text/javascript">
+                try { ace.settings.loadState('main-container') } catch (e) { }
+            </script>
+            
+                                  
+            
+                    <div class="page-content" style="padding-bottom:0%; /*background: linear-gradient(135deg, #051a0a, #a3d9a5)*/">
+                       <asp:ScriptManager ID="ScriptManager1" runat="server" ></asp:ScriptManager>                       
+            
+                                <asp:ContentPlaceHolder ID="cphPageContent" runat="server"></asp:ContentPlaceHolder>
+            
+                    </div>
+                    <!-- /.page-content -->
+           
+                          
+        </div>
+        <!-- /.main-container -->                
+          
+        <script>
+
+
+            function homeIconClicked() {
+
+                if (confirm("Are you sure to leave?")) {
+                    document.getElementById("ctl00_btnHomeIcon").click();
+                }
+
+            };
+
+
+
+            if ('ontouchstart' in document.documentElement) document.write("<script src='../scripts/jquery.mobile.custom.min.js'>" + "<" + "/script>");
+
+
+        </script> 
+   
+    </form>
+   
+</body>
+</html>
+    
+   
+      
+        
+    
+
+    
